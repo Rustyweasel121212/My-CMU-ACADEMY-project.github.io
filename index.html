@@ -12,7 +12,7 @@
       <div class="header-content">
         <p class="eyebrow">CMU Academy</p>
         <h1>My Projects</h1>
-        <p class="intro">A collection of the projects I made in Units 1–3.</p>
+        <p class="intro">A collection of the projects I made in Units 1–4.</p>
       </div>
     </header>
 
@@ -282,6 +282,184 @@ def onMouseMove(mX,mY):
             brillt.visible=False
             Loading.value = 'Blunder!!!!!!!!!!!!!!!!!'
 # def omnisIsSmart(mX,mY):</code></pre>
+        </article>
+
+        <article class="project-card">
+          <div class="card-heading">
+            <span class="project-number">04</span>
+            <div class="project-title">
+              <p class="unit-label">Unit 4</p>
+              <h2>Sword Fight</h2>
+            </div>
+            <button class="fullscreen-button" type="button" data-fullscreen="unit-4" aria-label="Fullscreen Unit 4 project">⛶ <span>Fullscreen</span></button>
+          </div>
+          <div class="project-frame">
+            <iframe id="unit-4" title="CMU Academy Unit 4 sword fighting game" src="https://academy.cs.cmu.edu/sharing/dimGrayHippo462015/embed" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <button class="code-toggle" type="button" aria-expanded="false" aria-controls="project-code-4">Show project code</button>
+          <pre class="project-code" id="project-code-4" hidden><code>#Points of each player
+pts1 = Label(0, 25, 50, size=30,visible=True)
+pts2 = Label(0,375,50,size=30,visible=True)
+
+#Instructions for the player
+la =  Label("press w,a,s,d for movement",100,360,size=15,visible=True,opacity =30)
+lb = Label("e for attack",100,375,size=15,visible=True,opacity =30)
+lc = Label("press I,J,K,L for movement",300,360,size=15,visible=True,opacity = 30)
+ld = Label("U for attack",300,375,size=15,visible=True,opacity = 30)
+Label("ROUNDS",200,50,size=20,opacity = 30)
+rounds = Label(0,200,74,size=20,opacity = 30)
+Label('Evilwars.io',200,25,size=25)
+
+#Player's characters
+sword1 = Polygon(60,185,60,195,130,190,fill=gradient('white','forestgreen','red',start='center'))
+sword2 = Polygon(340,185,270,190,340,195,fill=gradient('white','forestgreen','red',start='center'))
+warrior1 = Circle(40,200,30,fill='red')
+warrior2 = Circle(360,200,30,fill='blue')
+warrior1Group = Group(sword1,warrior1)
+warrior2Group = Group(sword2,warrior2)
+
+#The background
+redSc = Rect(0,0,200,400,fill='red',opacity=10)
+BlueSc = Rect(200,0,400,400,fill='blue',opacity=10)
+redattack = Label("",200,200,visible=False)
+blueattack = Label("",200,200,visible=False)
+timess = Label(0,200,200,visible=False)
+
+#Bush area
+bushArea = Rect(100,100,200,235,fill='forestGreen')
+
+#Custom properties
+warrior1Group.energy = 0
+warrior2Group.energy = 0
+
+#Attack buttons
+def onKeyPress(k):
+    if(k=='e'):
+        sword1.rotateAngle+=10
+        attack1 = True
+        redattack.value = True
+    if(k=='u'):
+        sword2.rotateAngle+=10
+        attack2 = True
+        blueattack.value = True
+    if(redattack.value==True):
+        if(sword1.hitsShape(warrior2) == True):
+            Death(1)
+    if(blueattack.value == True):
+        if(sword2.hitsShape(warrior1)==True):
+            Death(2)
+
+#Attack buttons
+def onKeyRelease(k):
+    if(k=='e'):
+        redattack.value = False
+        attack1= False
+        sword1.rotateAngle-=10
+    if(k=='u'):
+        attack2=False
+        blueattack.value = False
+        sword2.rotateAngle-=10
+
+#Player's movement
+def onKeyHold(keys):
+        redSc.visible=False
+        BlueSc.visible=False
+        la.opacity=0
+        lb.opacity=0
+        lc.opacity=0
+        ld.opacity=0
+        if('w' in keys):
+            warrior1.centerY -= 10
+            sword1.centerY -= 10
+            warrior1Group.rotateAngle = -90
+        if('a' in keys):
+            warrior1Group.rotateAngle = 180
+            warrior1.centerX -= 10
+            sword1.centerX -= 10
+        if('d' in keys):
+            warrior1Group.rotateAngle = 0
+            warrior1.centerX += 10
+            sword1.centerX += 10
+        if('s' in keys):
+            warrior1Group.rotateAngle = 90
+            warrior1.centerY += 10
+            sword1.centerY += 10
+        if('i' in keys):
+            warrior2Group.rotateAngle = 90
+            warrior2.centerY -= 10
+            sword2.centerY -= 10
+        if('j' in keys):
+            warrior2Group.rotateAngle = 0
+            warrior2.centerX -= 10
+            sword2.centerX -= 10
+        if('l' in keys):
+            warrior2Group.rotateAngle = 180
+            warrior2.centerX += 10
+            sword2.centerX += 10
+        if('k' in keys):
+            warrior2Group.rotateAngle = -90
+            warrior2.centerY += 10
+            sword2.centerY += 10
+        if(warrior1.centerX&lt;0):
+            warrior1Group.centerX = 3
+        elif(warrior1.centerX&gt;400):
+            warrior1Group.centerX = 397
+        elif(warrior1.centerY&gt;400):
+            warrior1Group.centerY= 397
+        else:
+            if(warrior1.centerY&lt;0):
+                warrior1Group.centerY= 3
+        if(warrior2.centerX&lt;0):
+            warrior2Group.centerX = 3
+        elif(warrior2.centerX&gt;400):
+            warrior2Group.centerX = 397
+        elif(warrior2.centerY&gt;400):
+            warrior2Group.centerY= 397
+        else:
+            if(warrior2.centerY&lt;0):
+                warrior2Group.centerY= 3
+
+#Resetting the characters
+def reset(i):
+    if(i==True):
+        redSc.visible=True
+        BlueSc.visible=True
+        warrior1Group.centerX = 40
+        warrior2Group.centerX = 360
+        warrior1Group.centerY = 200
+        warrior2Group.centerY = 200
+
+#Deathsreen for character
+def Death(winner):
+    if(warrior1Group.energy &lt; 5 and warrior2Group.energy &lt; 5):
+        if(pts1.value&lt;5):
+            if(pts2.value&lt;5):
+                if(winner==1):
+                    pts1.value+=1
+                    reset(True)
+                if(winner==2):
+                    pts2.value+=1
+                    reset(True)
+    if(pts1.value==5):
+        warrior1Group.centerX = 200
+        warrior1Group.centerY = 200
+        bushArea.toFront()
+        Label("red wins",200,150,size=30)
+        warrior1Group.toFront()
+        BlueSc.toFront()
+        warrior2Group.visible=False
+        app.stop()
+    if(pts2.value==5):
+        warrior2Group.centerX = 200
+        warrior2Group.centerY = 200
+        bushArea.toFront()
+        Label("blue wins",200,150,size=30)
+        warrior2Group.toFront()
+        redSc.toFront()
+        warrior1Group.toBack()
+        warrior1Group.visible=False
+        app.stop()
+    rounds.value+=1</code></pre>
         </article>
       </section>
 

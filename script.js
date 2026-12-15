@@ -39,7 +39,7 @@ if (footer) {
     <style>
       .project-descriptions { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--border-color); }
       .project-descriptions h2 { margin: 0 0 16px; color: var(--text-primary); font-size: 1.5rem; }
-      .description-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .description-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
       .description-card { padding: 18px; border: 1px solid var(--border-color); border-radius: 12px; background: var(--light-bg); }
       .description-card h3 { margin: 0 0 8px; color: var(--primary); font-size: 1.05rem; }
       .description-card p { margin: 0; color: var(--text-secondary); }
@@ -58,6 +58,10 @@ if (footer) {
       <article class="description-card">
         <h3>Project 3: Brilliant or Blunder</h3>
         <p>In this project, I combined <code>onMousePress</code>, <code>onMouseMove</code>, and <code>if</code> statements to make an interactive project. It shows a Brilliant or Blunder sign, inspired by chess.com. It also features a spinning loading sector whose sweep angle increases and decreases.</p>
+      </article>
+      <article class="description-card">
+        <h3>Project 4: Sword Fight</h3>
+        <p>In this Unit 4 project I created a 2 player sword fighting. In this game the user use WASD to move the first player and JKLI for the second. An instruction will appear on the screen. When the user move the character the instruction will disappear. I also made a complicated points system so that  the first player that reach 5 points will win. In this project I faced challenge when trying to figure how to turn the characters because we need flexibility for the character and it can not face the same direction for the whole game. Later I found out that we can make it face what ever direction it is moving using a group of else if to check what keys are the user pressing.</p>
       </article>
     </div>
   `;
